@@ -1,0 +1,31 @@
+<div class="container">
+    @for (user of users; track $index) {
+        <div class="card" style="width: 21rem;">
+           <img [src]="user.image" class="card-img-top" alt="...">
+          <div class="card-body">
+            @if(user.role == 'admin') {
+                <div class="card-title card-header bg-danger text-white">
+                    Admin
+                </div>
+            }
+            @if(user.role == 'user') {
+                <div class="card-title card-header bg-success text-white">
+                    User
+                </div>
+            }
+            @if(user.role == 'moderator') {
+                <div class="card-title card-header bg-warning text-white">
+                    Moderator
+                </div>
+            }
+            <p>
+                Name: {{user.firstName}} {{user.lastName}} <br>
+                Email: {{user.email}} <br>
+                Phone: {{user.phone}} <br>
+                Birthdate: {{user.birthDate}} <br>
+            </p>
+          </div>
+    </div>
+    }
+
+</div>
